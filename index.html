@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Booking System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .booking-form {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ee5a24;
+            box-shadow: 0 0 0 3px rgba(238, 90, 36, 0.1);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.3);
+        }
+
+        .book-btn:active {
+            transform: translateY(0);
+        }
+
+        .confirmation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .confirmation.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confirmation h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .confirmation p {
+            color: #155724;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        @media (max-width: 480px) {
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .container {
+                margin: 20px auto;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚂 Railway Ticket Booking</h1>
+            <p>Book your journey safely & quickly</p>
+        </div>
+
+        <div class="booking-form">
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="trainName">Train Name/Number</label>
+                    <input type="text" id="trainName" placeholder="e.g., Rajdhani Express - 12301" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="from">From</label>
+                        <input type="text" id="from" placeholder="Departure Station" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="to">To</label>
+                        <input type="text" id="to" placeholder="Arrival Station" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="date">Journey Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="class">Class</label>
+                        <select id="class" required>
+                            <option value="">Select Class</option>
+                            <option value="Sleeper">Sleeper (SL)</option>
+                            <option value="3A">AC 3 Tier (3A)</option>
+                            <option value="2A">AC 2 Tier (2A)</option>
+                            <option value="1A">AC First Class (1A)</option>
+                            <option value="CC">Chair Car (CC)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="passengerName">Passenger Name</label>
+                        <input type="text" id="passengerName" placeholder="Full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="Age" min="1" max="120" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="book-btn">Book Ticket 🎫</button>
+            </form>
+
+            <div id="confirmation" class="confirmation">
+                <h3>✅ Booking Confirmed!</h3>
+                <p><strong>PNR:</strong> <span id="pnr"></span></p>
+                <p><strong>Train:</strong> <span id="confirmTrain"></span></p>
+                <p><strong>From:</strong> <span id="confirmFrom"></span> → <strong>To:</strong> <span id="confirmTo"></span></p>
+                <p><strong>Date:</strong> <span id="confirmDate"></span></p>
+                <p><strong>Passenger:</strong> <span id="confirmName"></span> (Age: <span id="confirmAge"></span>, <span id="confirmGender"></span>)</p>
+                <p><strong>Class:</strong> <span id="confirmClass"></span></p>
+                <p style="margin-top: 10px; font-size: 12px;">🎉 Thank you for booking with us! Happy journey!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const trainName = document.getElementById('trainName').value;
+            const from = document.getElementById('from').value;
+            const to = document.getElementById('to').value;
+            const date = document.getElementById('date').value;
+            const passengerClass = document.getElementById('class').value;
+            const passengerName = document.getElementById('passengerName').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            
+            // Generate random PNR number
+            const pnr = 'PNR' + Math.floor(Math.random() * 9000000000 + 1000000000);
+            
+            // Format date
+            const formattedDate = new Date(date).toDateString();
+            
+            // Update confirmation details
+            document.getElementById('pnr').textContent = pnr;
+            document.getElementById('confirmTrain').textContent = trainName;
+            document.getElementById('confirmFrom').textContent = from;
+            document.getElementById('confirmTo').textContent = to;
+            document.getElementById('confirmDate').textContent = formattedDate;
+            document.getElementById('confirmName').textContent = passengerName;
+            document.getElementById('confirmAge').textContent = age;
+            document.getElementById('confirmGender').textContent = gender;
+            document.getElementById('confirmClass').textContent = passengerClass;
+            
+            // Show confirmation message
+            const confirmationDiv = document.getElementById('confirmation');
+            confirmationDiv.classList.add('show');
+            
+            // Scroll to confirmation
+            confirmationDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Optional: Reset form
+            // this.reset();
+        });
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+    </script>
+</body>
+</html>
